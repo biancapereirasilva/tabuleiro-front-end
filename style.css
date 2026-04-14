@@ -1,0 +1,69 @@
+*, :after, :before { 
+  box-sizing: border-box; /* Faz com que padding e border sejam incluídos na largura/altura dos elementos, evitando problemas de dimensionamento */
+}
+/* Define um valor mínimo de largura e altura para todos os elementos
+   (evita problemas de elementos colapsando para 0) */
+* {
+  min-width: 0; /* Garante que nenhum elemento terá largura mínima diferente de 0 (evita overflow inesperado) */
+  min-height: 0; /* Garante que nenhum elemento terá altura mínima diferente de 0 */
+}
+/* Estilização do body (corpo da página) */
+body {
+  background: white; /* Define a cor de fundo da página como branca */
+  display: flex; /* Torna o body um container flexível */
+  align-items: center; /* Alinha o conteúdo verticalmente ao centro */
+  justify-content: center; /* Alinha o conteúdo horizontalmente ao centro */
+  width: 100%; /* Faz o body ocupar toda a largura da janela */
+  min-height: 100vh; /* ← min-height em vez de height */
+  margin: 0; /* Remove as margens padrão do navegador */
+  padding: 1rem; /* Adiciona um espaçamento interno de 1 rem */
+}
+/* Estilização do container que representa o tabuleiro de xadrez */
+.container {
+  background-color: black; /* Define o fundo da área do tabuleiro como preto */
+  display: flex; /* Torna o container um flex container */
+  flex-direction: column; /* ← empilha as linhas de cima pra baixo */
+  border: 5px solid black; /* Cria uma borda preta de 5px ao redor do tabuleiro */
+  width: 810px; /* Define a largura fixa do tabuleiro (810px) */
+  height: 810px; /* Define a altura fixa do tabuleiro (810px) */
+}
+/* Estilização das linhas do tabuleiro */
+.row {
+  width: 100%; /* Cada linha ocupa 100% da largura do container */
+  height: 100px; /* ← adiciona isso! cada linha tem exatamente 100px */
+  display: flex; /* Define cada linha como um flex container (facilita a distribuição dos quadrados) */
+}
+/* Estilização dos quadrados (casas) do tabuleiro */
+.square {
+  width: 100px; /* Define a largura de cada quadrado (100px) */
+  height: 100px; /* Define a altura de cada quadrado (100px) */
+  display: flex; /* Torna cada quadrado um flex container */
+  justify-content: center; /* Centraliza o conteúdo (imagem) horizontalmente */
+  align-items: center; /* Centraliza o conteúdo (imagem) verticalmente */
+  flex-wrap: wrap; /* Permite que o conteúdo interno se quebre, se necessário (não é muito usado aqui, mas está preparado) */
+}
+
+/* Estilização específicas para os quadrados brancos*/
+/* linha par + quadrado par = branco */
+.row:nth-child(even) .square:nth-child(even),
+/* linha ímpar + quadrado ímpar = branco */
+.row:nth-child(odd) .square:nth-child(odd){
+    background-color: white; 
+    /*define que a cor do quadrado é branca*/
+}
+
+/* Estilização específicas para os quadrados pretos*/
+/* linha par + quadrado par = branco */
+.row:nth-child(odd) .square:nth-child(even),
+/* linha ímpar + quadrado ímpar = cinza */
+.row:nth-child(even) .square:nth-child(odd){
+    background-color: grey; 
+    /*define que a cor do quadrado é cinza*/
+}
+.square span {
+  display: flex;          /* necessário para centralizar o ícone */
+  align-items: center;    /* centraliza verticalmente */
+  justify-content: center; /* centraliza horizontalmente */
+  font-size: 3rem;        /* tamanho do ícone Unicode */
+  padding: 10px;          /* espaço interno entre a borda e o ícone */
+} 
